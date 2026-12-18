@@ -9,13 +9,26 @@ async function signIn(page: Page) {
     await expect(page.getByRole('heading', { name: 'Dalab cusub' })).toBeVisible();
     return;
   }
-  await page.goto('/');
+  await page.goto('/login');
   await page.getByLabel('Email', { exact: true }).fill(process.env.OWNER_EMAIL!);
   await page.getByLabel('Password', { exact: true }).fill(process.env.OWNER_PASSWORD!);
   await page.getByRole('button', { name: 'Gal' }).click();
   await expect(page).toHaveURL('/admin/orders/new');
   ownerCookies = await page.context().cookies();
 }
+test('the home page shows restaurant details and links staff to the login page', async ({
+  page,
+}) => {
+  await page.goto('/');
+  await expect(page.getByRole('heading', { name: /Cunto kulul/ })).toBeVisible();
+  await expect(page.getByRole('link', { name: /^Wac / })).toHaveAttribute('href', /^tel:\+?\d+$/);
+  await expect(page.getByRole('rowheader', { name: 'Axad' })).toBeVisible();
+  // Information only: no ordering or sign-in form on the public page.
+  await expect(page.getByLabel('Password', { exact: true })).toHaveCount(0);
+  await page.getByRole('link', { name: /Shaqaalaha · Gal/ }).click();
+  await expect(page).toHaveURL('/login');
+  await expect(page.getByRole('heading', { name: 'Gal akoonkaaga' })).toBeVisible();
+});
 test('signing in opens the order screen; a delivery order is taken and priced', async ({
   page,
 }) => {
