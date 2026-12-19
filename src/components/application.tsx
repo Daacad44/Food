@@ -1,5 +1,6 @@
 'use client';
 import { LoginPage, Loading } from './shared';
+import { HomePage } from './home';
 import { OrderEntry } from './order-entry';
 import { OrderDetail, OrdersBoard } from './orders-board';
 import { AccountPage, UserDetail, UsersPage } from './users';
@@ -15,9 +16,10 @@ import {
   SettingsPage,
   SimpleList,
 } from './admin';
-// Staff-only application: the login page, then the order screen.
+// Public landing page at /, then the staff application behind /login.
 export function Application({ path }: { path: string }) {
-  if (path === '/' || path === '/login') return <LoginPage />;
+  if (path === '/') return <HomePage />;
+  if (path === '/login') return <LoginPage />;
   const part = path.split('/').filter(Boolean);
   let content: React.ReactNode;
   if (part[0] === 'rider') content = <Rider section={part[1] || 'assigned'} />;
